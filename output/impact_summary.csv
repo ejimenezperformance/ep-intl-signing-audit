@@ -1,0 +1,10 @@
+,value
+"bonuses (2025-26, exact, excl. Sasaki)",97.0
+share changed by 2024-style rounding,0.29896907216494845
+"share ending in $7,500 (priced just under a round number)",0.24742268041237114
+mean absolute error per bonus ($),1118.5567010309278
+max absolute error per bonus ($),22500.0
+team-seasons,56.0
+median |team error| ($),0.0
+max |team error| ($),22500.0
+max |team error| (% of pool),0.41360294117647056

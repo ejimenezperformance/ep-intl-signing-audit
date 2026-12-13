@@ -1,0 +1,10 @@
+data/raw/statsapi/
+data/raw/chadwick_people.csv
+__pycache__/
+.pytest_cache/
+data/raw/html/
+dbt/target/
+dbt/logs/
+dbt/*.duckdb
+logs/
+dbt/.user.yml

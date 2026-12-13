@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International signings explorer</title>
+<meta name="claude:search" content="A filterable explorer of 200 top international amateur baseball signings from 2023 to 2026. Users filter by year, country, team and position, compare groups by bonus and age, and open any player to see what each data source says and which data-quality issues were found. Dark navy header with gold accents, a trends panel with bars, and a searchable player table. Also called a scouting data explorer or signing tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0B1B33;--gold:#D4A53A;--bg:light-dark(#F5F3EC,#0E1522);--card:light-dark(#FFFFFF,#162236);--ink:light-dark(#1A2233,#ECEAE3);--mute:light-dark(#5A6272,#A7AFBD);--line:light-dark(#E2DED3,#26344C);--bar:light-dark(#0B1B33,#D4A53A);--warn:light-dark(#8A5A00,#F0C46A);--warnbg:light-dark(#FBF0D6,#3A2F14);--info:light-dark(#2B4A7A,#A9C4F0);--infobg:light-dark(#E6EDF8,#1D2D47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h2{font-size:22px;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 16px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#F5F3EC;padding:28px 0 32px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-size:13px;color:#C9CED8}.brand b{color:var(--gold);font-weight:600}
+.lang button{background:transparent;color:#F5F3EC;border-color:#3A4A66;min-width:52px}
+.lang button[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:600}
+header h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700;max-width:22ch}
+header p.lead{font-size:17px;color:#D9DDE5;max-width:68ch;margin:0 0 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:14px}
+.kpi{border-top:3px solid var(--gold);padding-top:10px}
+.kpi b{display:block;font-size:clamp(28px,3.6vw,38px);line-height:1.1;font-weight:700}
+.kpi span{font-size:14px;color:#C9CED8}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><b>Emerson Performance</b> · <span data-t="brandsub">International baseball data</span></div>
+   <div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button> <button id="b-es" aria-pressed="false">ES</button></div>
+  </div>
+  <h1 data-t="h1">International signings explorer</h1>
+  <p class="lead" data-t="lead">The 200 top international amateur signings of 2023–2026, checked against MLB's own records. Filter, compare groups, and open any player to see what each source says.</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<style>
+.filters{background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.frow label{display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button[aria-pressed=true]{background:var(--navy);color:#F5F3EC;border-color:var(--navy)}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chips button[aria-pressed=true]{background:var(--gold);color:var(--navy)}}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;font-size:15px!important;color:var(--ink)!important;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0}
+#count{font-size:14px;color:var(--mute);margin-left:auto}
+@media(min-width:900px){.filters{position:sticky;top:0;z-index:5}}
+</style>
+<section class="filters" aria-label="Filters">
+ <div class="wrap">
+  <div class="frow">
+   <div class="chips" id="years" role="group" aria-label="Year"></div>
+   <label><span data-t="country">Country</span><select id="f-ctry"></select></label>
+   <label><span data-t="team">Team</span><select id="f-team"></select></label>
+   <label><span data-t="pos">Position</span><select id="f-pos"></select></label>
+   <label><span data-t="search">Search name</span><input id="f-q" type="search" placeholder="e.g. Made"></label>
+   <label class="chk"><input type="checkbox" id="f-iss"><span data-t="onlyiss">Only players that need a check</span></label>
+   <button id="reset" data-t="reset">Reset</button>
+   <span id="count" aria-live="polite"></span>
+  </div>
+ </div>
+</section>
+
+<style>
+.band{padding:36px 0}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.gb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.gb button[aria-pressed=true]{background:var(--navy);color:#F5F3EC;border-color:var(--navy)}
+:root[data-theme=dark] .gb button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .gb button[aria-pressed=true]{background:var(--gold);color:var(--navy)}}
+.trow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.trow .lab{font-weight:500;overflow-wrap:anywhere}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:7px}
+.trow .val{font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
+.trow .val b{color:var(--ink)}
+.thead{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;font-size:12px;color:var(--mute);padding-bottom:4px}
+</style>
+<section class="band" aria-labelledby="tr-h">
+ <div class="wrap">
+  <h2 id="tr-h" data-t="trh">Compare groups</h2>
+  <p class="sub" data-t="trsub">Bar = median bonus of the players in the filter. Right: players, median age at signing, share that needs a data check.</p>
+  <div class="gb" id="groupby" role="group" aria-label="Group by"></div>
+  <div class="thead"><span id="gh-lab"></span><span data-t="medbonus">Median bonus</span><span data-t="nagei">Players · age · to check</span></div>
+  <div id="trends"></div>
+ </div>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:12px;color:var(--mute);font-weight:500;background:var(--card);cursor:pointer;white-space:nowrap}
+th[aria-sort] ::after{content:""}
+td.num{text-align:right;white-space:nowrap}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--infobg)}
+.nm{font-weight:600;color:var(--ink);background:none;border:0;padding:0;min-height:0;text-align:left;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.tag{display:inline-block;font-size:12px;line-height:1.3;padding:3px 8px;border-radius:12px;margin:2px 4px 2px 0;white-space:nowrap}
+.tag.w{background:var(--warnbg);color:var(--warn)}.tag.i{background:var(--infobg);color:var(--info)}
+.tag.ok{color:var(--mute);padding-left:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 12px}
+#more{margin-top:12px}
+</style>
+<section class="band" aria-labelledby="pl-h" style="padding-top:0">
+ <div class="wrap">
+  <h2 id="pl-h" data-t="plh">Players</h2>
+  <p class="sub" data-t="plsub">Tap a player to compare the sources. Tap a column title to sort.</p>
+  <p class="legend"><span><span class="tag w" data-t="lw">Needs a check</span> <span data-t="lwd">data may be wrong or missing</span></span><span><span class="tag i" data-t="li">Note</span> <span data-t="lid">useful context, not an error</span></span></p>
+  <div class="scroll"><table class="stack" id="tbl"><thead><tr>
+   <th data-k="y" data-t="th_y">Year</th><th data-k="rk" data-t="th_rk">Rank</th><th data-k="n" data-t="th_n">Player</th><th data-k="pos" data-t="th_pos">Pos.</th><th data-k="ctry" data-t="th_c">Country</th><th data-k="team" data-t="th_t">Team</th><th data-k="bonus" data-t="th_b">Bonus</th><th data-k="iss" data-t="th_i">Data check</th>
+  </tr></thead><tbody></tbody></table></div>
+  <button id="more"></button>
+ </div>
+</section>
+
+<style>
+.rel{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rel .track{position:relative;overflow:visible}
+.rel .ci{position:absolute;top:50%;height:2px;background:var(--mute);transform:translateY(-50%)}
+.rel .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold);left:95%}
+.rel .v{font-size:14px;text-align:right;white-space:nowrap}
+.rel .v b{display:block}
+.rel .v small{color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:14px;max-width:80ch}
+</style>
+<section class="band" aria-labelledby="rl-h" style="background:var(--card);border-top:1px solid var(--line)">
+ <div class="wrap">
+  <h2 id="rl-h" data-t="rlh">Can each field be trusted?</h2>
+  <p class="sub" data-t="rlsub">Share of entries that pass each check, with a 95% confidence range. Gold line = the 95% bar a field needs to be used as-is.</p>
+  <div id="rel"></div>
+  <p class="note" data-t="rlnote">Rounded bonuses fail the precision check, but re-reporting exact bonuses that way moves a team's tracked spend by at most $22,500 (0.4% of its pool). For pool tracking they are fine; for modeling how clubs price players, use the exact figure.</p>
+ </div>
+</section>
+
+<style>
+dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(11,27,51,.55)}
+.dh{background:var(--navy);color:#F5F3EC;padding:18px 20px;display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh h3{margin:0;font-size:22px;line-height:1.2}.dh p{margin:4px 0 0;font-size:14px;color:#C9CED8}
+.dh button{background:transparent;color:#F5F3EC;border-color:#3A4A66;flex:none}
+.db{padding:16px 20px 20px}
+.cmp{width:100%;border-collapse:collapse;margin-bottom:14px}
+.cmp th,.cmp td{font-size:14px;padding:8px 6px;border-bottom:1px solid var(--line)}
+.cmp th{cursor:default;background:none}
+.cmp td.diff{background:var(--warnbg);color:var(--warn);font-weight:600}
+.isl{margin:0;padding-left:20px;font-size:15px}.isl li{margin-bottom:6px}
+.db a{color:var(--info)}
+</style>
+<dialog id="dlg" aria-labelledby="d-name">
+ <div class="dh"><div><h3 id="d-name"></h3><p id="d-sub"></p></div><button id="d-close" data-t="close">Close</button></div>
+ <div class="db" id="d-body"></div>
+</dialog>
+
+<style>
+footer{background:var(--navy);color:#C9CED8;padding:28px 0;font-size:14px}
+footer a{color:var(--gold)}
+footer p{margin:0 0 8px;max-width:90ch}
+</style>
+<footer>
+ <div class="wrap">
+  <p data-t="src">Sources: MLB Pipeline Top 50 international signing trackers (MLB.com, original pages), MLB Stats API (birth date, birth country, position, signing transactions) and the Chadwick Bureau register (ID crosswalk). Built on 2026-12-13.</p>
+  <p data-t="meth">Players are matched to MLB records by name, age and first signing date only, never by the fields being checked. Full method, tests and code in the repository.</p>
+  <p>Emerson Jimenez · Emerson Performance · <a href="https://ejimenezperformance.github.io">ejimenezperformance.github.io</a> · <a href="https://github.com/ejimenezperformance/ep-intl-signing-audit">github.com/ejimenezperformance/ep-intl-signing-audit</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const DATA = /*__DATA__*/null;
+const T = {
+ en:{brandsub:"International baseball data",h1:"International signings explorer",lead:"The 200 top international amateur signings of 2023–2026, checked against MLB's own records. Filter, compare groups, and open any player to see what each source says.",country:"Country",team:"Team",pos:"Position",search:"Search name",onlyiss:"Only players that need a check",reset:"Reset",trh:"Compare groups",trsub:"Bar = median bonus of the players in the filter. Right: players, median age at signing, share that needs a data check.",medbonus:"Median bonus",nagei:"Players · age · to check",plh:"Players",plsub:"Tap a player to compare the sources. Tap a column title to sort.",lw:"Needs a check",lwd:"data may be wrong or missing",li:"Note",lid:"useful context, not an error",th_y:"Year",th_rk:"Rank",th_n:"Player",th_pos:"Pos.",th_c:"Country",th_t:"Team",th_b:"Bonus",th_i:"Data check",rlh:"Can each field be trusted?",rlsub:"Share of entries that pass each check, with a 95% confidence range. Gold line = the 95% bar a field needs to be used as-is.",rlnote:"Rounded bonuses fail the precision check, but re-reporting exact bonuses that way moves a team's tracked spend by at most $22,500 (0.4% of its pool). For pool tracking they are fine; for modeling how clubs price players, use the exact figure.",close:"Close",src:"Sources: MLB Pipeline Top 50 international signing trackers (MLB.com, original pages), MLB Stats API (birth date, birth country, position, signing transactions) and the Chadwick Bureau register (ID crosswalk). Built on 2026-12-13.",meth:"Players are matched to MLB records by name, age and first signing date only, never by the fields being checked. Full method, tests and code in the repository.",
+  all:"All",allyears:"All years",shown:(a,b)=>`${a} of ${b} players`,more:(n)=>`Show ${n} more`,
+  k1:"signings checked",k2:"team agreement with MLB records",k3:"max rounding error for a team (0.4% of pool)",k4:"players whose data needs a check",
+  g_ctry:"Country",g_pg:"Position",g_team:"Team",g_y:"Year",g_age:"Age at signing",
+  ok:"No issues",field:"Field",pipe:"MLB Pipeline list",api:"MLB records",signed:"Signed",age:"Age at signing",bonus:"Bonus",born:"Birth country",found:"Found in MLB records as",profile:"MLB.com player page",noissues:"Both sources agree on everything we checked.",
+  pg:{IF:"Infield",OF:"Outfield",C:"Catcher",P:"Pitcher",DH:"DH"},
+  iss:{not_found:["w","Not found in MLB records","No single player in MLB's records matches this name, age and signing year."],
+       stale:["w","List not updated","MLB's records show a signing, but the list still shows no team."],
+       no_bonus:["w","No bonus reported","The list gives no bonus for this player."],
+       bonus_typo:["w","Bonus typo in source","The bonus is written with a typo on the page; the value shown is our best reading."],
+       rounded:["i","Bonus rounded","Published rounded (e.g. \"$1.9 million\"). Fine for pool tracking, not exact."],
+       country:["i","Country ≠ birth country","The list's country is not the birth country in MLB's records (often where the player trained or represents)."],
+       names:["i","Name varies","MLB's own records spell this player's name more than one way."],
+       position:["i","Position changed","His primary position in MLB's records today differs from the one he signed at."]}},
+ es:{brandsub:"Datos de béisbol internacional",h1:"Explorador de firmas internacionales",lead:"Las 200 principales firmas internacionales amateur de 2023 a 2026, comparadas con los registros de MLB. Filtra, compara grupos y abre cualquier jugador para ver qué dice cada fuente.",country:"País",team:"Equipo",pos:"Posición",search:"Buscar nombre",onlyiss:"Solo los que hay que revisar",reset:"Borrar filtros",trh:"Comparar grupos",trsub:"Barra = bono mediano de los jugadores del filtro. A la derecha: jugadores, edad mediana al firmar y porcentaje con datos que hay que revisar.",medbonus:"Bono mediano",nagei:"Jugadores · edad · a revisar",plh:"Jugadores",plsub:"Toca un jugador para comparar las fuentes. Toca el título de una columna para ordenar.",lw:"Revisar",lwd:"el dato puede estar mal o faltar",li:"Nota",lid:"contexto útil, no es un error",th_y:"Año",th_rk:"Puesto",th_n:"Jugador",th_pos:"Pos.",th_c:"País",th_t:"Equipo",th_b:"Bono",th_i:"Revisión de datos",rlh:"¿Se puede confiar en cada campo?",rlsub:"Porcentaje de entradas que pasan cada prueba, con un rango de confianza del 95%. Línea dorada = el 95% que un campo necesita para usarse tal cual.",rlnote:"Los bonos redondeados no pasan la prueba de precisión, pero publicarlos así mueve el gasto de un equipo como máximo $22,500 (el 0.4% de su pool). Para seguir el pool sirven; para modelar cómo ponen precio los equipos, hace falta la cifra exacta.",close:"Cerrar",src:"Fuentes: las listas del Top 50 de firmas internacionales de MLB Pipeline (MLB.com, páginas originales), la MLB Stats API (fecha y país de nacimiento, posición, transacciones de firma) y el registro de Chadwick Bureau (cruce de IDs). Construido el 13 de diciembre de 2026.",meth:"Cada jugador se liga a los registros de MLB solo por nombre, edad y fecha de su primera firma, nunca por los campos que se revisan. El método completo, las pruebas y el código están en el repositorio.",
+  all:"Todos",allyears:"Todos los años",shown:(a,b)=>`${a} de ${b} jugadores`,more:(n)=>`Mostrar ${n} más`,
+  k1:"firmas revisadas",k2:"coincidencia del equipo con los registros de MLB",k3:"error máximo por redondeo para un equipo (0.4% del pool)",k4:"jugadores con datos que hay que revisar",
+  g_ctry:"País",g_pg:"Posición",g_team:"Equipo",g_y:"Año",g_age:"Edad al firmar",
+  ok:"Sin problemas",field:"Campo",pipe:"Lista de MLB Pipeline",api:"Registros de MLB",signed:"Firmó",age:"Edad al firmar",bonus:"Bono",born:"País de nacimiento",found:"En los registros de MLB como",profile:"Página del jugador en MLB.com",noissues:"Las dos fuentes coinciden en todo lo que revisamos.",
+  pg:{IF:"Infield",OF:"Outfield",C:"Receptor",P:"Pitcher",DH:"BD"},
+  iss:{not_found:["w","No está en los registros de MLB","Ningún jugador en los registros de MLB coincide con este nombre, edad y año de firma."],
+       stale:["w","Lista sin actualizar","Los registros de MLB muestran la firma, pero la lista sigue sin equipo."],
+       no_bonus:["w","Sin bono publicado","La lista no da el bono de este jugador."],
+       bonus_typo:["w","Error en el bono","El bono está mal escrito en la página; la cifra mostrada es nuestra mejor lectura."],
+       rounded:["i","Bono redondeado","Publicado redondeado (p. ej. \"$1.9 million\"). Sirve para seguir el pool, pero no es exacto."],
+       country:["i","País ≠ país de nacimiento","El país de la lista no es el país de nacimiento en los registros de MLB (a menudo es donde entrenó o al que representa)."],
+       names:["i","El nombre varía","Los propios registros de MLB escriben el nombre de este jugador de más de una forma."],
+       position:["i","Cambió de posición","Su posición principal hoy en los registros de MLB es distinta a la de cuando firmó."]}}
+};
+const REL_ES = {"identity (Pipeline name -> one MLBAM id)":"Identidad (nombre → un ID de MLB)","team (vs. first signing transaction)":"Equipo (vs. transacción de firma)","signing status is current (not stale)":"Estado de firma al día","bonus present, full precision":"Bono presente y exacto","country (vs. birth country)":"País (vs. país de nacimiento)","position group (vs. current primary position)":"Posición (vs. posición actual)","one name per player in transactions":"Un solo nombre por jugador","FanGraphs ID in public crosswalk":"ID de FanGraphs en el cruce público"};
+const REL_EN = {"identity (Pipeline name -> one MLBAM id)":"Identity (name → one MLB id)","team (vs. first signing transaction)":"Team (vs. signing transaction)","signing status is current (not stale)":"Signing status is current","bonus present, full precision":"Bonus present and exact","country (vs. birth country)":"Country (vs. birth country)","position group (vs. current primary position)":"Position (vs. position today)","one name per player in transactions":"One name per player","FanGraphs ID in public crosswalk":"FanGraphs ID in public crosswalk"};
+const VERD = {es:{"RELIABLE":"FIABLE","NEEDS SECOND SOURCE":"SEGUNDA FUENTE","NOT RELIABLE":"NO FIABLE"},en:{"RELIABLE":"RELIABLE","NEEDS SECOND SOURCE":"NEEDS 2ND SOURCE","NOT RELIABLE":"NOT RELIABLE"}};
+
+const R = DATA.rows;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = v => v == null ? "—" : v >= 1e6 ? "$" + (v/1e6).toFixed(2) + "M" : "$" + Math.round(v/1e3) + "K";
+const median = a => { const s = a.filter(x => x != null).sort((x,y) => x-y); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1]+s[m])/2; };
+const warnIss = r => r.iss.filter(k => k !== "rounded" && k !== "country" && k !== "names" && k !== "position");
+
+let lang = "en";
+try { const s = localStorage.getItem("ep-lang"); if (s === "es" || s === "en") lang = s; } catch (e) {}
+const st = {y: null, ctry: "", team: "", pg: "", q: "", iss: false, group: "ctry", sort: ["y", 1], limit: 50};
+const t = k => T[lang][k];
+
+const years = [...new Set(R.map(r => r.y))].sort();
+const opts = (el, vals, lab) => { el.innerHTML = `<option value="">${esc(t("all"))}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(lab ? lab(v) : v)}</option>`).join(""); };
+
+function filtered() {
+  const q = st.q.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  return R.filter(r => (!st.y || r.y === st.y) && (!st.ctry || r.ctry === st.ctry) && (!st.team || r.team === st.team)
+    && (!st.pg || r.pg === st.pg) && (!st.iss || warnIss(r).length)
+    && (!q || r.n.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
+}
+
+function kpis() {
+  const teamRel = DATA.rel.find(x => x.field.startsWith("team"));
+  const k = [[R.length, t("k1")], [Math.round(teamRel.pass_rate*100) + "%", t("k2")], ["$22.5K", t("k3")], [R.filter(r => warnIss(r).length).length, t("k4")]];
+  document.getElementById("kpis").innerHTML = k.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+function filters() {
+  document.getElementById("years").innerHTML = [`<button data-y="" aria-pressed="${!st.y}">${esc(t("allyears"))}</button>`].concat(years.map(y => `<button data-y="${y}" aria-pressed="${st.y === y}">${y}</button>`)).join("");
+  const ctrys = Object.entries(R.reduce((a, r) => (r.ctry && (a[r.ctry] = (a[r.ctry]||0)+1), a), {})).sort((a,b) => b[1]-a[1]).map(x => x[0]);
+  opts(document.getElementById("f-ctry"), ctrys);
+  opts(document.getElementById("f-team"), [...new Set(R.map(r => r.team).filter(Boolean))].sort());
+  opts(document.getElementById("f-pos"), ["IF","OF","C","P"], v => t("pg")[v]);
+  document.getElementById("f-ctry").value = st.ctry; document.getElementById("f-team").value = st.team;
+  document.getElementById("f-pos").value = st.pg;
+}
+
+function ageBucket(a) { return a == null ? null : a < 16.75 ? "16.0–16.7" : a < 17.25 ? "16.8–17.2" : a < 18 ? "17.3–17.9" : "18+"; }
+
+function trends(rows) {
+  const keys = [["ctry", t("g_ctry")], ["pg", t("g_pg")], ["team", t("g_team")], ["y", t("g_y")], ["age", t("g_age")]];
+  document.getElementById("groupby").innerHTML = keys.map(([k, l]) => `<button data-g="${k}" aria-pressed="${st.group === k}">${esc(l)}</button>`).join("");
+  document.getElementById("gh-lab").textContent = keys.find(x => x[0] === st.group)[1];
+  const kf = r => st.group === "age" ? ageBucket(r.age) : st.group === "pg" ? (r.pg ? t("pg")[r.pg] : null) : r[st.group];
+  const groups = {};
+  rows.forEach(r => { const k = kf(r); if (k == null) return; (groups[k] ||= []).push(r); });
+  let list = Object.entries(groups).map(([k, rs]) => ({k, n: rs.length, med: median(rs.map(r => r.bonus)), age: median(rs.map(r => r.age)), iss: rs.filter(r => warnIss(r).length).length / rs.length}));
+  list.sort(st.group === "y" || st.group === "age" ? (a, b) => String(a.k).localeCompare(String(b.k)) : (a, b) => b.n - a.n || (b.med||0) - (a.med||0));
+  const max = Math.max(...list.map(x => x.med || 0), 1);
+  document.getElementById("trends").innerHTML = list.map(x => `<div class="trow"><span class="lab">${esc(x.k)}</span><div class="track" title="${esc(money(x.med))}"><div class="fill" style="width:${(100*(x.med||0)/max).toFixed(1)}%"></div></div><span class="val"><b>${esc(money(x.med))}</b> · ${x.n} · ${x.age ?? "—"} · ${Math.round(x.iss*100)}%</span></div>`).join("") || `<p class="sub">—</p>`;
+}
+
+function tagHtml(k) { const [cls, lab] = t("iss")[k]; return `<span class="tag ${cls}">${esc(lab)}</span>`; }
+
+function table(rows) {
+  const [k, dir] = st.sort;
+  const val = r => k === "iss" ? warnIss(r).length * 10 + r.iss.length : r[k];
+  rows = rows.slice().sort((a, b) => { const x = val(a), y = val(b); if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : (a.y - b.y) || (a.rk - b.rk)) * dir; });
+  const shown = rows.slice(0, st.limit);
+  document.querySelector("#tbl tbody").innerHTML = shown.map(r => {
+    const i = R.indexOf(r);
+    const tags = r.iss.length ? r.iss.slice().sort((a,b) => (t("iss")[a][0] > t("iss")[b][0]) ? -1 : 1).map(tagHtml).join("") : `<span class="tag ok">✓ ${esc(t("ok"))}</span>`;
+    return `<tr data-i="${i}"><td>${r.y}</td><td>${r.rk}</td><td><button class="nm" data-i="${i}">${esc(r.n)}</button></td><td>${esc(r.pos)}</td><td>${esc(r.ctry)}</td><td>${esc(r.team ?? "—")}</td><td class="num">${esc(r.bonus_raw ?? "—")}</td><td>${tags}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("#tbl th").forEach(th => th.setAttribute("aria-sort", th.dataset.k === k ? (dir > 0 ? "ascending" : "descending") : "none"));
+  const more = document.getElementById("more");
+  more.hidden = rows.length <= st.limit;
+  more.textContent = t("more")(Math.min(50, rows.length - st.limit));
+  document.getElementById("count").textContent = t("shown")(rows.length, R.length);
+}
+
+function rel() {
+  document.getElementById("rel").innerHTML = DATA.rel.slice().sort((a,b) => b.pass_rate - a.pass_rate).map(x => {
+    const name = (lang === "es" ? REL_ES : REL_EN)[x.field] || x.field;
+    return `<div class="rel"><span>${esc(name)}</span><div class="track"><div class="fill" style="width:${(x.pass_rate*100).toFixed(1)}%"></div><div class="ci" style="left:${x.ci_low*100}%;width:${Math.max(0.5,(x.ci_high-x.ci_low)*100)}%"></div><div class="mark"></div></div><span class="v"><b>${(x.pass_rate*100).toFixed(1)}%</b><small>${esc(VERD[lang][x.verdict])}</small></span></div>`;
+  }).join("");
+}
+
+function render() {
+  const rows = filtered();
+  trends(rows); table(rows);
+}
+
+function openPlayer(i) {
+  const r = R[i];
+  document.getElementById("d-name").textContent = r.n;
+  document.getElementById("d-sub").textContent = `${r.y} · #${r.rk} · ${r.pos ?? ""} · ${r.ctry ?? ""}`;
+  const dif = (a, b) => a != null && b != null && a !== b;
+  const rowsCmp = [
+    [t("team"), r.team_pipe, r.team_api, dif(r.team_pipe, r.team_api) || (r.team_pipe == null && r.team_api != null)],
+    [t("country") + " / " + t("born"), r.ctry_raw, r.birth, r.iss.includes("country")],
+    [t("pos"), r.pos, r.pg_now ? t("pg")[r.pg_now] || r.pg_now : null, r.iss.includes("position")],
+    [t("bonus"), r.bonus_raw, null, false],
+    [t("signed"), null, r.sfa, false],
+    [t("age"), null, r.age, false],
+  ];
+  const cmp = `<table class="cmp"><thead><tr><th>${esc(t("field"))}</th><th>${esc(t("pipe"))}</th><th>${esc(t("api"))}</th></tr></thead><tbody>${rowsCmp.map(([f, a, b, d]) => `<tr><td>${esc(f)}</td><td${d ? ' class="diff"' : ""}>${esc(a ?? "—")}</td><td${d ? ' class="diff"' : ""}>${esc(b ?? "—")}</td></tr>`).join("")}</tbody></table>`;
+  const iss = r.iss.length ? `<ul class="isl">${r.iss.map(k => `<li>${tagHtml(k)} ${esc(t("iss")[k][2])}${k === "names" && r.variants ? ` <em>(${esc(r.variants)})</em>` : ""}</li>`).join("")}</ul>` : `<p>${esc(t("noissues"))}</p>`;
+  const link = r.id ? `<p style="margin-top:14px;font-size:14px">${esc(t("found"))} <b>${esc(r.api_name)}</b> · MLBAM ${r.id} · <a href="https://www.mlb.com/player/${r.id}" target="_blank" rel="noopener">${esc(t("profile"))}</a></p>` : "";
+  document.getElementById("d-body").innerHTML = cmp + iss + link;
+  document.getElementById("dlg").showModal();
+}
+
+function i18n() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = T[lang][el.dataset.t]; if (typeof v === "string") el.textContent = v; });
+  document.getElementById("b-en").setAttribute("aria-pressed", lang === "en");
+  document.getElementById("b-es").setAttribute("aria-pressed", lang === "es");
+  document.getElementById("f-q").placeholder = lang === "es" ? "p. ej. Made" : "e.g. Made";
+  kpis(); filters(); rel(); render();
+}
+
+const setLang = l => { lang = l; try { localStorage.setItem("ep-lang", l); } catch (e) {} i18n(); };
+document.getElementById("b-en").addEventListener("click", () => setLang("en"));
+document.getElementById("b-es").addEventListener("click", () => setLang("es"));
+document.getElementById("years").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.y = b.dataset.y ? +b.dataset.y : null; st.limit = 50; filters(); render(); });
+document.getElementById("groupby").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.group = b.dataset.g; render(); });
+for (const [id, key] of [["f-ctry","ctry"],["f-team","team"],["f-pos","pg"]]) document.getElementById(id).addEventListener("change", e => { st[key] = e.target.value; st.limit = 50; render(); });
+document.getElementById("f-q").addEventListener("input", e => { st.q = e.target.value; st.limit = 50; render(); });
+document.getElementById("f-iss").addEventListener("change", e => { st.iss = e.target.checked; st.limit = 50; render(); });
+document.getElementById("reset").addEventListener("click", () => { Object.assign(st, {y: null, ctry: "", team: "", pg: "", q: "", iss: false, limit: 50}); document.getElementById("f-q").value = ""; document.getElementById("f-iss").checked = false; filters(); render(); });
+document.getElementById("more").addEventListener("click", () => { st.limit += 50; render(); });
+document.querySelector("#tbl thead").addEventListener("click", e => { const th = e.target.closest("th"); if (!th) return; const k = th.dataset.k; st.sort = [k, st.sort[0] === k ? -st.sort[1] : (k === "bonus" || k === "iss" ? -1 : 1)]; render(); });
+document.querySelector("#tbl tbody").addEventListener("click", e => { const tr = e.target.closest("tr[data-i]"); if (tr) openPlayer(+tr.dataset.i); });
+document.getElementById("d-close").addEventListener("click", () => document.getElementById("dlg").close());
+document.getElementById("dlg").addEventListener("click", e => { if (e.target.id === "dlg") e.target.close(); });
+i18n();
+}
+</script>
+</body>
+</html>

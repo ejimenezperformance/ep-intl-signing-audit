@@ -1,0 +1,23 @@
+name: ep_intl_signing_audit
+version: "2.0.0"
+config-version: 2
+profile: ep_intl_signing_audit
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Silver table written by src/build_dataset.py (Python does the API matching).
+  silver_path: "../data/processed/signings_silver.csv"
+
+models:
+  ep_intl_signing_audit:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

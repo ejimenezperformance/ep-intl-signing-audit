@@ -1,0 +1,98 @@
+period,rank,name,team_full,bonus_usd,bonus_2024_style,abs_err,ends_in_x7500
+2025,2,Josuar De Jesus Gonzalez,San Francisco Giants,2997500.0,3000000,2500.0,True
+2025,3,Elian Peña,New York Mets,5000000.0,5000000,0.0,False
+2025,4,Cris Rodriguez,Detroit Tigers,3197500.0,3200000,2500.0,True
+2025,5,Andrew Salas,Miami Marlins,3700000.0,3700000,0.0,False
+2025,6,Yorger Bautista,Seattle Mariners,2100000.0,2100000,0.0,False
+2025,7,Kevin Alvarez,Houston Astros,2000000.0,2000000,0.0,False
+2025,8,Dorian Soto,Boston Red Sox,1400000.0,1400000,0.0,False
+2025,9,Maykel Coret,Tampa Bay Rays,1600000.0,1600000,0.0,False
+2025,10,Juan Cabada,Chicago Cubs,1500000.0,1500000,0.0,False
+2025,11,Mani Cedeno,New York Yankees,2500000.0,2500000,0.0,False
+2025,12,Ayden Johnson,Athletics,1500000.0,1500000,0.0,False
+2025,13,Wilfri De La Cruz,Chicago Cubs,2300000.0,2300000,0.0,False
+2025,14,Brayan Cortesia,Washington Nationals,1920000.0,1900000,20000.0,False
+2025,15,Diego Tornes,Atlanta Braves,2497500.0,2500000,2500.0,True
+2025,16,Darwing Ozuna,Athletics,850000.0,850000,0.0,False
+2025,17,Gabriel Davalillo,Los Angeles Angels,2000000.0,2000000,0.0,False
+2025,18,Liberts Aponte,Cincinnati Reds,1900000.0,1900000,0.0,False
+2025,19,Kendry Martínez,Seattle Mariners,2500000.0,2500000,0.0,False
+2025,20,Raymer Medina,Tampa Bay Rays,1100000.0,1100000,0.0,False
+2025,21,Jhoan De La Cruz,San Diego Padres,1000000.0,1000000,0.0,False
+2025,22,Cristopher Polanco,Toronto Blue Jays,2297500.0,2300000,2500.0,True
+2025,23,Johan De Los Santos,Pittsburgh Pirates,2250000.0,2250000,0.0,False
+2025,24,Santiago León,Minnesota Twins,1697500.0,1700000,2500.0,True
+2025,27,Elian De La Cruz,Arizona Diamondbacks,1100000.0,1100000,0.0,False
+2025,28,Royelny Strop,St. Louis Cardinals,1400000.0,1400000,0.0,False
+2025,29,Elorky Rodriguez,Texas Rangers,1097500.0,1100000,2500.0,True
+2025,30,Warel Solano,Tampa Bay Rays,1050000.0,1050000,0.0,False
+2025,31,Moises Marchán,Kansas City Royals,802500.0,802000,500.0,False
+2025,32,Harold Rivas,Boston Red Sox,950000.0,950000,0.0,False
+2025,33,Alejandro Cruz,Chicago White Sox,2000000.0,2000000,0.0,False
+2025,34,Larry Suero,Colorado Rockies,425000.0,425000,0.0,False
+2025,35,Deivid Coronil,San Diego Padres,900000.0,900000,0.0,False
+2025,36,Kenny Fenelon,Milwaukee Brewers,1300000.0,1300000,0.0,False
+2025,37,Kenly Hunter,St. Louis Cardinals,700000.0,700000,0.0,False
+2025,38,Warren Calcaño,Kansas City Royals,1847500.0,1850000,2500.0,True
+2025,39,Carlos Alvarez,San Diego Padres,1000000.0,1000000,0.0,False
+2025,40,Kevin Defrank,Miami Marlins,560000.0,560000,0.0,False
+2025,41,Hiverson López,Cleveland Guardians,900000.0,900000,0.0,False
+2025,42,Brailyn Antunez,Milwaukee Brewers,900000.0,900000,0.0,False
+2025,43,Haritzon Castillo,Minnesota Twins,947500.0,948000,500.0,True
+2025,44,Nieves Izaguirre,Philadelphia Phillies,800000.0,800000,0.0,False
+2025,45,Cristopher Acosta,Milwaukee Brewers,1100000.0,1100000,0.0,False
+2025,46,Sadbiel Delzine,Boston Red Sox,500000.0,500000,0.0,False
+2025,47,José Peña,Baltimore Orioles,997500.0,998000,500.0,True
+2025,48,Heins Brito,Cleveland Guardians,825000.0,825000,0.0,False
+2025,49,Ramcell Medina,Kansas City Royals,947500.0,948000,500.0,True
+2025,50,Teilon Serrano,Minnesota Twins,847500.0,848000,500.0,True
+2026,1,Luis Hernández,San Francisco Giants,4997500.0,5000000,2500.0,True
+2026,2,Wandy Asigen,New York Mets,3900000.0,3900000,0.0,False
+2026,3,Francisco Renteria,Philadelphia Phillies,4000000.0,4000000,0.0,False
+2026,4,Angeibel Gomez,Kansas City Royals,2900000.0,2900000,0.0,False
+2026,5,Johenssy Colome,Athletics,4000000.0,4000000,0.0,False
+2026,6,Angel Nuñez,Cincinnati Reds,3000000.0,3000000,0.0,False
+2026,7,Jeancer Custodio,Pittsburgh Pirates,900000.0,900000,0.0,False
+2026,8,Emanuel Luna,St. Louis Cardinals,2300000.0,2300000,0.0,False
+2026,9,Jeyson Horton,Los Angeles Angels,2000000.0,2000000,0.0,False
+2026,10,Elian Rosario,Texas Rangers,2500000.0,2500000,0.0,False
+2026,11,Victor Valdez,Tampa Bay Rays,3500000.0,3500000,0.0,False
+2026,12,Juan Rijo,Seattle Mariners,2150000.0,2150000,0.0,False
+2026,13,Joniel Hernandez,San Diego Padres,1400000.0,1400000,0.0,False
+2026,14,Jose Luis Acevedo,Baltimore Orioles,2300000.0,2300000,0.0,False
+2026,15,Jose Manon,Atlanta Braves,1497500.0,1500000,2500.0,True
+2026,16,Santiago Solarte,Miami Marlins,1000000.0,1000000,0.0,False
+2026,17,Wilton Guerrero Jr.,Pittsburgh Pirates,1950000.0,1950000,0.0,False
+2026,18,Ariel Roque,Baltimore Orioles,1697500.0,1700000,2500.0,True
+2026,19,Albert Fermín,Houston Astros,2147500.0,2150000,2500.0,True
+2026,20,Ricki Moneys,Milwaukee Brewers,1150000.0,1150000,0.0,False
+2026,21,Randy Santana,Detroit Tigers,1097500.0,1100000,2500.0,True
+2026,22,Jaider Suárez,Kansas City Royals,1700000.0,1700000,0.0,False
+2026,23,Cleiner Ramirez,New York Mets,1372500.0,1350000,22500.0,False
+2026,24,Diego Frontado,Milwaukee Brewers,1600000.0,1600000,0.0,False
+2026,25,Andri Hidalgo,Baltimore Orioles,622500.0,622000,500.0,False
+2026,26,Samil Serrano,Washington Nationals,1969000.0,1950000,19000.0,False
+2026,27,Ronny Muñoz,Miami Marlins,1450000.0,1450000,0.0,False
+2026,28,Dawvris Brito,Boston Red Sox,1200000.0,1200000,0.0,False
+2026,29,Ezequiel Melburne,Los Angeles Dodgers,747500.0,748000,500.0,True
+2026,30,Michael Mesa,Toronto Blue Jays,797500.0,798000,500.0,True
+2026,31,Fernando Graterol,Chicago White Sox,1600000.0,1600000,0.0,False
+2026,32,Gregory Pio,Seattle Mariners,3000000.0,3000000,0.0,False
+2026,33,Ricky Duran,Athletics,1050000.0,1050000,0.0,False
+2026,34,Enmanuel Merlo,Minnesota Twins,1497500.0,1500000,2500.0,True
+2026,35,Pedro Gomez,Baltimore Orioles,1247500.0,1250000,2500.0,True
+2026,36,Garielvin Silverio,Boston Red Sox,1400000.0,1400000,0.0,False
+2026,37,Randy Arias,Houston Astros,1447500.0,1450000,2500.0,True
+2026,38,Svert Reinoso,Cleveland Guardians,820000.0,820000,0.0,False
+2026,39,Juan Parra,Philadelphia Phillies,550000.0,550000,0.0,False
+2026,40,Isaias Suarez,Washington Nationals,1900000.0,1900000,0.0,False
+2026,41,Gabriel Rosario,Baltimore Orioles,1047500.0,1050000,2500.0,True
+2026,42,Ruben Gallego,Arizona Diamondbacks,1747500.0,1750000,2500.0,True
+2026,43,Adrián Lunar,Kansas City Royals,725000.0,725000,0.0,False
+2026,44,Fabricio Blanco,Tampa Bay Rays,1000000.0,1000000,0.0,False
+2026,45,Jose Perdomo,Athletics,600000.0,600000,0.0,False
+2026,46,Kendri Fana,Los Angeles Angels,530000.0,530000,0.0,False
+2026,47,Frandel Pineda,Texas Rangers,347500.0,348000,500.0,True
+2026,48,Leonardo Reynoso,Seattle Mariners,775000.0,775000,0.0,False
+2026,49,José Rodríguez,Milwaukee Brewers,1500000.0,1500000,0.0,False
+2026,50,Diego Pacheco,Cincinnati Reds,700000.0,700000,0.0,False

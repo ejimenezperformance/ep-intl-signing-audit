@@ -1,0 +1,9 @@
+field,n,denominator,pass_rate,ci_low,ci_high,verdict
+identity (Pipeline name -> one MLBAM id),200,all entries,0.975,0.95,0.995,RELIABLE
+team (vs. first signing transaction),192,both sources have a team,1.0,1.0,1.0,RELIABLE
+signing status is current (not stale),200,all entries,0.985,0.965,1.0,RELIABLE
+"bonus present, full precision",200,all entries,0.72,0.655,0.78,NOT RELIABLE
+country (vs. birth country),195,matched entries,0.964,0.938,0.99,RELIABLE
+position group (vs. current primary position),195,matched entries,0.959,0.928,0.985,RELIABLE
+one name per player in transactions,195,matched entries,0.979,0.959,0.995,RELIABLE
+FanGraphs ID in public crosswalk,195,matched entries,0.01,0.0,0.026,NOT RELIABLE

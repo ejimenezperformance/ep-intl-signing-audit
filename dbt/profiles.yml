@@ -1,0 +1,7 @@
+ep_intl_signing_audit:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('EP_DUCKDB_PATH', 'ep_intl.duckdb') }}"
+      threads: 2

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_signings
+    description: "Typed view over the Silver table (Pipeline Top 50 + MLB Stats API + Chadwick)."
+    columns:
+      - name: entry_id
+        description: "period-rank, e.g. 2026-01"
+        data_tests: [unique, not_null]
+      - name: period
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: [2023, 2024, 2025, 2026]}
+      - name: rank
+        data_tests: [not_null]
+      - name: name
+        data_tests: [not_null]
+      - name: bonus_format
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [full, abbrev_million, abbrev_K, missing, missing_dollar_sign, malformed]
+      - name: match_status
+        data_tests:
+          - accepted_values:
+              arguments: {values: [matched, unmatched, ambiguous]}
+
+  - name: gold_signings
+    description: "One row per Pipeline entry with cross-source audit flags."
+    columns:
+      - name: entry_id
+        data_tests: [unique, not_null]
+      - name: team_check
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [agree, conflict, not_comparable, stale_signed_same_period,
+                         signed_later_period, no_signing_found]
+      - name: country_check
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [agree, conflict, not_comparable, naming_convention,
+                         born_in_usa_represents_other]
